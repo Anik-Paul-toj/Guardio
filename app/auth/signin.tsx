@@ -1,7 +1,7 @@
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useAuth } from '@/contexts/AuthContext';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
 import {
     Alert,
@@ -31,6 +31,8 @@ export default function SignInScreen() {
     setLoading(true);
     try {
       await signIn(email.trim(), password);
+      // Navigate to home after successful sign-in
+      router.replace('/(tabs)');
     } catch (error: any) {
       Alert.alert('Sign In Error', error.message);
     } finally {
@@ -42,6 +44,8 @@ export default function SignInScreen() {
     setGoogleLoading(true);
     try {
       await signInWithGoogle();
+      // Navigate to home after successful Google sign-in
+      router.replace('/(tabs)');
     } catch (error: any) {
       Alert.alert('Google Sign In Error', error.message);
     } finally {

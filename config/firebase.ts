@@ -1,5 +1,7 @@
+import { getAnalytics } from 'firebase/analytics';
 import { initializeApp } from 'firebase/app';
 import { Auth, getAuth, GoogleAuthProvider, initializeAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 import { Platform } from 'react-native';
 
 // Your Firebase config object
@@ -35,5 +37,14 @@ if (Platform.OS === 'web') {
 // Google Auth Provider
 const googleProvider = new GoogleAuthProvider();
 
-export { auth, googleProvider };
+// Initialize Firestore
+const db = getFirestore(app);
+
+// Initialize Analytics (only for web)
+let analytics;
+if (Platform.OS === 'web') {
+  analytics = getAnalytics(app);
+}
+
+export { analytics, auth, db, googleProvider };
 export default app;

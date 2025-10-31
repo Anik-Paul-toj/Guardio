@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 import { Alert, Platform, StyleSheet, TouchableOpacity } from 'react-native';
+import { router } from 'expo-router';
 
 import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
@@ -13,7 +14,7 @@ import { useAuth } from '@/contexts/AuthContext';
 export default function TabTwoScreen() {
   const { user, logout } = useAuth();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     Alert.alert(
       'Logout',
       'Are you sure you want to logout?',
@@ -22,7 +23,11 @@ export default function TabTwoScreen() {
         { 
           text: 'Logout', 
           style: 'destructive',
-          onPress: logout 
+          onPress: async () => {
+            await logout();
+            // Navigate to sign-in screen after logout
+            router.replace('/auth/signin');
+          }
         }
       ]
     );

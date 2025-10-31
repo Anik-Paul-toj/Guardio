@@ -1,7 +1,7 @@
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useAuth } from '@/contexts/AuthContext';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
 import {
     Alert,
@@ -42,6 +42,8 @@ export default function SignUpScreen() {
     setLoading(true);
     try {
       await signUp(email.trim(), password);
+      // Navigate to personal ID form after successful sign-up
+      router.replace('/profile/personal-id');
     } catch (error: any) {
       Alert.alert('Sign Up Error', error.message);
     } finally {
@@ -69,6 +71,12 @@ export default function SignUpScreen() {
         <ThemedView style={styles.content}>
           <ThemedText style={styles.title}>Create Account</ThemedText>
           <ThemedText style={styles.subtitle}>Sign up to get started</ThemedText>
+          
+          <View style={styles.infoBox}>
+            <ThemedText style={styles.infoText}>
+              🧾 After signing up, you'll complete your personal identification to create your secure digital tourist ID.
+            </ThemedText>
+          </View>
 
           <View style={styles.form}>
             <TextInput
@@ -167,6 +175,20 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 32,
     opacity: 0.7,
+  },
+  infoBox: {
+    backgroundColor: '#f0f8ff',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 24,
+    borderLeftWidth: 4,
+    borderLeftColor: '#007AFF',
+  },
+  infoText: {
+    fontSize: 14,
+    color: '#333',
+    lineHeight: 20,
+    textAlign: 'center',
   },
   form: {
     width: '100%',

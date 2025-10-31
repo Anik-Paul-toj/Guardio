@@ -18,9 +18,51 @@ export default function HomeScreen() {
         />
       }>
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
+        <ThemedText type="title">Welcome to Guardio!</ThemedText>
         <HelloWave />
       </ThemedView>
+      
+      <ThemedView style={styles.stepContainer}>
+        <ThemedText type="subtitle">🚀 Try the Demo Flow</ThemedText>
+        <ThemedText>
+          Test the complete sign-up process:
+        </ThemedText>
+        <ThemedText style={styles.demoSteps}>
+          1. Sign up with any email/password{'\n'}
+          2. Complete your personal ID form{'\n'}
+          3. View your profile in the system
+        </ThemedText>
+        <Link href="/auth/signup" style={[styles.link, styles.demoLink]}>
+          <ThemedText type="defaultSemiBold" style={styles.linkText}>
+            🎯 Start Demo Sign-Up →
+          </ThemedText>
+        </Link>
+      </ThemedView>
+      
+      <ThemedView style={styles.stepContainer}>
+        <ThemedText type="subtitle">🧾 Personal Identification</ThemedText>
+        <ThemedText>
+          Set up your blockchain-based digital tourist ID for secure travel.
+        </ThemedText>
+        <Link href="/profile/personal-id" style={styles.link}>
+          <ThemedText type="defaultSemiBold" style={styles.linkText}>
+            📝 Create Personal ID →
+          </ThemedText>
+        </Link>
+      </ThemedView>
+      
+      <ThemedView style={styles.stepContainer}>
+        <ThemedText type="subtitle">👥 View Tourist Profiles</ThemedText>
+        <ThemedText>
+          Browse and manage all registered tourist profiles in the system.
+        </ThemedText>
+        <Link href="/profile/list" style={[styles.link, styles.secondaryLink]}>
+          <ThemedText type="defaultSemiBold" style={styles.secondaryLinkText}>
+            📋 View All Profiles →
+          </ThemedText>
+        </Link>
+      </ThemedView>
+      
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Step 1: Try it</ThemedText>
         <ThemedText>
@@ -94,5 +136,33 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     position: 'absolute',
+  },
+  link: {
+    marginTop: 12,
+    padding: 12,
+    backgroundColor: '#007AFF',
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  linkText: {
+    color: '#fff',
+    fontSize: 16,
+  },
+  secondaryLink: {
+    backgroundColor: '#34C759',
+  },
+  secondaryLinkText: {
+    color: '#fff',
+    fontSize: 16,
+  },
+  demoSteps: {
+    fontSize: 14,
+    color: '#666',
+    lineHeight: 22,
+    marginVertical: 8,
+    paddingLeft: 8,
+  },
+  demoLink: {
+    backgroundColor: '#FF9500',
   },
 });

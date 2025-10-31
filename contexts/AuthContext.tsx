@@ -1,10 +1,22 @@
-import { auth } from '@/config/firebase';
-import { signInWithGoogle } from '@/services/googleAuth';
-import { User, createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+// Demo Authentication Context - No Firebase dependencies
+import { 
+  signInWithGoogle, 
+  signInWithEmailAndPassword as demoSignIn,
+  createUserWithEmailAndPassword as demoSignUp,
+  signOut as demoSignOut
+} from '@/services/googleAuth';
+import React, { createContext, useContext, useState } from 'react';
+
+interface DemoUser {
+  uid: string;
+  email: string;
+  displayName: string;
+  photoURL: string;
+  emailVerified: boolean;
+}
 
 interface AuthContextType {
-  user: User | null;
+  user: DemoUser | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
@@ -15,51 +27,62 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
-
-    return unsubscribe;
-  }, []);
+  const [user, setUser] = useState<DemoUser | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const signIn = async (email: string, password: string) => {
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      setLoading(true);
+      const demoUser = await demoSignIn(email, password);
+      setUser(demoUser);
+      console.log('Demo: User signed in successfully');
     } catch (error) {
       throw error;
+    } finally {
+      setLoading(false);
     }
   };
 
   const signUp = async (email: string, password: string) => {
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      setLoading(true);
+      const newUser = await demoSignUp(email, password);
+      setUser(newUser);
+      console.log('Demo: User signed up successfully');
     } catch (error) {
       throw error;
+    } finally {
+      setLoading(false);
     }
   };
 
   const signInWithGoogleHandler = async () => {
     try {
-      await signInWithGoogle();
+      setLoading(true);
+      const googleUser = await signInWithGoogle();
+      setUser(googleUser);
+      console.log('Demo: Google sign-in successful');
     } catch (error) {
       throw error;
+    } finally {
+      setLoading(false);
     }
   };
 
   const logout = async () => {
     try {
-      await signOut(auth);
+      setLoading(true);
+      await demoSignOut();
+      setUser(null);
+      console.log('Demo: User logged out');
     } catch (error) {
       throw error;
+    } finally {
+      setLoading(false);
     }
   };
 
-  const value = {
+  const value: AuthContextType = {
     user,
     loading,
     signIn,
@@ -68,11 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     logout,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
